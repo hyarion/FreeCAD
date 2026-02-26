@@ -48,6 +48,7 @@ SET(SketcherGui_SRCS
     Utils.cpp
     CircleEllipseConstructionMethod.h
     DrawSketchHandlerLine.h
+    DrawSketchHandlerLine.cpp
     DrawSketchHandlerRectangle.h
     DrawSketchHandlerPolygon.h
     DrawSketchHandlerLineSet.h

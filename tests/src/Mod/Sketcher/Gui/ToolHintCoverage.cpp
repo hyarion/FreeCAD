@@ -6,6 +6,7 @@
 
 #include <set>
 
+#include <Mod/Sketcher/Gui/DrawSketchHandlerLine.h>
 #include <Mod/Sketcher/Gui/DrawSketchHandlerPoint.h>
 
 #include <src/App/InitApplication.h>
@@ -78,5 +79,11 @@ protected:
 TEST_F(ToolHintCoverageTest, PointHintsCoverSchema)  // NOLINT
 {
     DrawSketchHandlerPoint handler;
+    validateHintCoverage(handler);
+}
+
+TEST_F(ToolHintCoverageTest, LineHintsCoverSchema)  // NOLINT
+{
+    DrawSketchHandlerLine handler;
     validateHintCoverage(handler);
 }

@@ -6,6 +6,8 @@
 
 #include <set>
 
+#include <Mod/Sketcher/Gui/DrawSketchHandlerPoint.h>
+
 #include <src/App/InitApplication.h>
 
 using namespace SketcherGui;
@@ -72,3 +74,9 @@ protected:
         }
     }
 };
+
+TEST_F(ToolHintCoverageTest, PointHintsCoverSchema)  // NOLINT
+{
+    DrawSketchHandlerPoint handler;
+    validateHintCoverage(handler);
+}

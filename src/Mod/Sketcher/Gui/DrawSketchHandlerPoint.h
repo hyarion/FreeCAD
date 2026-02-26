@@ -24,281 +24,31 @@
 
 #pragma once
 
-#include <Gui/BitmapFactory.h>
-#include <Gui/Notifications.h>
-#include <Gui/Command.h>
-#include <Gui/CommandT.h>
-#include <Gui/InputHint.h>
-
-#include <Mod/Sketcher/App/SketchObject.h>
-
-
-#include "DrawSketchDefaultWidgetController.h"
-#include "DrawSketchControllableHandler.h"
-
-#include <vector>
-#include <algorithm>
+#include "SketchToolHandler.h"
 
 namespace SketcherGui
 {
 
-class DrawSketchHandlerPoint;
-
-using DSHPointController = DrawSketchController<
-    DrawSketchHandlerPoint,
-    StateMachines::OneSeekEnd,
-    /*PAutoConstraintSize =*/1,
-    /*OnViewParametersT =*/OnViewParameters<2>>;
-
-using DrawSketchHandlerPointBase = DrawSketchControllableHandler<DSHPointController>;
-
-class DrawSketchHandlerPoint: public DrawSketchHandlerPointBase
+class DrawSketchHandlerPoint: public SketchToolHandler
 {
     Q_DECLARE_TR_FUNCTIONS(SketcherGui::DrawSketchHandlerPoint)
-
-    // Allow specialisations of controllers access to private members
-    friend DSHPointController;
 
 public:
     DrawSketchHandlerPoint() = default;
     ~DrawSketchHandlerPoint() override = default;
 
 private:
-    std::list<Gui::InputHint> getToolHints() const override
-    {
-        using enum Gui::InputHint::UserInput;
-        return {
-            {tr("%1 place a point", "Sketcher Point: hint"), {MouseLeft}},
-        };
-    }
+    const ToolSchema& getSchema() const override;
+    Gui::HintTable<HintState> getToolHintSchema() const override;
+    void updateDataAndDrawToPosition(Base::Vector2d onSketchPos) override;
+    void executeCommands() override;
+    void createAutoConstraints() override;
+    void enforceOVP(Base::Vector2d& onSketchPos) override;
+    void adaptOVP(Base::Vector2d onSketchPos) override;
+    void adaptDrawingToOVPChange(int labelindex, double value) override;
+    void addOVPConstraints() override;
 
-    void updateDataAndDrawToPosition(Base::Vector2d onSketchPos) override
-    {
-        switch (state()) {
-            case SelectMode::SeekFirst: {
-                seekAndRenderAutoConstraint(sugConstraints[0], onSketchPos, Base::Vector2d(0.f, 0.f));
-
-                Base::Vector2d snapPoint;
-                editPoint = getLineExtensionAutoConstraintSnapPoint(snapPoint) ? snapPoint
-                                                                               : onSketchPos;
-
-                toolWidgetManager.drawPositionAtCursor(editPoint);
-            } break;
-            default:
-                break;
-        }
-    }
-
-    void executeCommands() override
-    {
-        try {
-            openCommand(QT_TRANSLATE_NOOP("Command", "Add sketch point"));
-            Gui::cmdAppObjectArgs(
-                sketchgui->getObject(),
-                "addGeometry(Part.Point(App.Vector(%f,%f,0)), %s)",
-                editPoint.x,
-                editPoint.y,
-                isConstructionMode() ? "True" : "False"
-            );
-
-            commitCommand();
-        }
-        catch (const Base::Exception&) {
-            Gui::NotifyError(
-                sketchgui,
-                QT_TRANSLATE_NOOP("Notifications", "Error"),
-                QT_TRANSLATE_NOOP("Notifications", "Failed to add point")
-            );
-
-            abortCommand();
-        }
-    }
-
-    void createAutoConstraints() override
-    {
-
-        if (!sugConstraints[0].empty()) {
-            DrawSketchHandler::createAutoConstraints(
-                sugConstraints[0],
-                getHighestCurveIndex(),
-                Sketcher::PointPos::start
-            );
-            sugConstraints[0].clear();
-        }
-    }
-
-    std::string getToolName() const override
-    {
-        return "DSH_Point";
-    }
-
-    QString getCrosshairCursorSVGName() const override
-    {
-        return QStringLiteral("Sketcher_Pointer_Create_Point");
-    }
-
-    std::unique_ptr<QWidget> createWidget() const override
-    {
-        return std::make_unique<SketcherToolDefaultWidget>();
-    }
-
-private:
     Base::Vector2d editPoint;
 };
-
-template<>
-auto DSHPointController::getState(int labelindex) const
-{
-    switch (labelindex) {
-        case OnViewParameter::First:
-        case OnViewParameter::Second:
-            return SelectMode::SeekFirst;
-            break;
-        default:
-            THROWM(Base::ValueError, "Parameter index without an associated machine state")
-    }
-}
-
-template<>
-void DSHPointController::configureOnViewParameters()
-{
-    onViewParameters[OnViewParameter::First]->setLabelType(Gui::SoDatumLabel::DISTANCEX);
-    onViewParameters[OnViewParameter::Second]->setLabelType(Gui::SoDatumLabel::DISTANCEY);
-}
-
-template<>
-void DSHPointController::adaptDrawingToOnViewParameterChange(int labelindex, double value)
-{
-    switch (labelindex) {
-        case OnViewParameter::First:
-            handler->editPoint.x = value;
-            break;
-        case OnViewParameter::Second:
-            handler->editPoint.y = value;
-            break;
-    }
-    onViewParameters[OnViewParameter::First]->setPoints(
-        Base::Vector3d(0., 0., 0.),
-        Base::Vector3d(handler->editPoint.x, handler->editPoint.y, 0.)
-    );
-    onViewParameters[OnViewParameter::Second]->setPoints(
-        Base::Vector3d(0., 0., 0.),
-        Base::Vector3d(handler->editPoint.x, handler->editPoint.y, 0.)
-    );
-}
-
-template<>
-void DSHPointController::doEnforceControlParameters(Base::Vector2d& onSketchPos)
-{
-    switch (handler->state()) {
-        case SelectMode::SeekFirst: {
-            auto& firstParam = onViewParameters[OnViewParameter::First];
-            auto& secondParam = onViewParameters[OnViewParameter::Second];
-
-            if (firstParam->isSet) {
-                onSketchPos.x = firstParam->getValue();
-            }
-
-            if (secondParam->isSet) {
-                onSketchPos.y = secondParam->getValue();
-            }
-        } break;
-        default:
-            break;
-    }
-}
-
-template<>
-void DSHPointController::adaptParameters(Base::Vector2d onSketchPos)
-{
-    switch (handler->state()) {
-        case SelectMode::SeekFirst: {
-            auto& firstParam = onViewParameters[OnViewParameter::First];
-            auto& secondParam = onViewParameters[OnViewParameter::Second];
-
-            if (!firstParam->isSet) {
-                setOnViewParameterValue(OnViewParameter::First, onSketchPos.x);
-            }
-
-            if (!secondParam->isSet) {
-                setOnViewParameterValue(OnViewParameter::Second, onSketchPos.y);
-            }
-
-            bool sameSign = onSketchPos.x * onSketchPos.y > 0.;
-            firstParam->setLabelAutoDistanceReverse(!sameSign);
-            secondParam->setLabelAutoDistanceReverse(sameSign);
-            firstParam->setPoints(
-                Base::Vector3d(0., 0., 0.),
-                Base::Vector3d(onSketchPos.x, onSketchPos.y, 0.)
-            );
-            secondParam->setPoints(
-                Base::Vector3d(0., 0., 0.),
-                Base::Vector3d(onSketchPos.x, onSketchPos.y, 0.)
-            );
-        } break;
-        default:
-            break;
-    }
-}
-
-template<>
-void DSHPointController::computeNextDrawSketchHandlerMode()
-{
-    switch (handler->state()) {
-        case SelectMode::SeekFirst: {
-            auto& firstParam = onViewParameters[OnViewParameter::First];
-            auto& secondParam = onViewParameters[OnViewParameter::Second];
-
-            if (firstParam->hasFinishedEditing && secondParam->hasFinishedEditing) {
-                handler->setNextState(SelectMode::End);
-                // handler->finish(); // Called by the change of mode
-            }
-        } break;
-        default:
-            break;
-    }
-}
-
-template<>
-void DSHPointController::addConstraints()
-{
-    int firstCurve = handler->getHighestCurveIndex();
-
-    auto x0 = onViewParameters[OnViewParameter::First]->getValue();
-    auto y0 = onViewParameters[OnViewParameter::Second]->getValue();
-
-    auto x0set = onViewParameters[OnViewParameter::First]->isSet;
-    auto y0set = onViewParameters[OnViewParameter::Second]->isSet;
-
-    using namespace Sketcher;
-
-    if (x0set && y0set && x0 == 0. && y0 == 0.) {
-        ConstraintToAttachment(
-            GeoElementId(firstCurve, PointPos::start),
-            GeoElementId::RtPnt,
-            x0,
-            handler->sketchgui->getObject()
-        );
-    }
-    else {
-        if (x0set) {
-            ConstraintToAttachment(
-                GeoElementId(firstCurve, PointPos::start),
-                GeoElementId::VAxis,
-                x0,
-                handler->sketchgui->getObject()
-            );
-        }
-
-        if (y0set) {
-            ConstraintToAttachment(
-                GeoElementId(firstCurve, PointPos::start),
-                GeoElementId::HAxis,
-                y0,
-                handler->sketchgui->getObject()
-            );
-        }
-    }
-}
 
 }  // namespace SketcherGui

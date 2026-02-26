@@ -61,6 +61,7 @@ SET(SketcherGui_SRCS
     DrawSketchHandlerText.h
     DrawSketchHandlerBSpline.h
     DrawSketchHandlerPoint.h
+    DrawSketchHandlerPoint.cpp
     DrawSketchHandlerDragAutoConstraint.h
     DrawSketchHandlerDragAutoConstraint.cpp
     DrawSketchHandlerFillet.h

@@ -140,6 +140,11 @@ SET(SketcherGui_SRCS
     DrawSketchControllableHandler.h
     DrawSketchKeyboardManager.h
     DrawSketchKeyboardManager.cpp
+    ToolSchema.h
+    ToolEngine.h
+    ToolEngine.cpp
+    SketchToolHandler.h
+    SketchToolHandler.cpp
     Workbench.cpp
     Workbench.h
     EditDatumDialog.cpp

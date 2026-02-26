@@ -804,8 +804,10 @@ void SketcherToolDefaultWidget::setComboboxLabel(int comboboxindex, const QStrin
 void SketcherToolDefaultWidget::setComboboxElements(int comboboxindex, const QStringList& names)
 {
     if (comboboxindex < nCombobox) {
-        getComboBox(comboboxindex)->clear();
-        getComboBox(comboboxindex)->addItems(names);
+        auto* combo = getComboBox(comboboxindex);
+        combo->clear();
+        combo->addItems(names);
+        combo->setSizeAdjustPolicy(QComboBox::AdjustToContents);
     }
 }
 

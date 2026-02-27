@@ -7,3 +7,13 @@ target_link_libraries(Sketcher_tests_run
     ${Python3_LIBRARIES}
     Sketcher
 )
+
+if(BUILD_GUI)
+    add_subdirectory(Gui)
+
+    target_link_libraries(SketcherGui_tests_run
+        gtest_main
+        ${Google_Tests_LIBS}
+        SketcherGui
+    )
+endif()

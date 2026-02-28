@@ -631,12 +631,7 @@ CONSTRUCTION_UPDATE_ACTION(CmdSketcherCreate3PointCircle, "Sketcher_Create3Point
 void CmdSketcherCreate3PointCircle::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
-    ActivateHandler(
-        getActiveGuiDocument(),
-        std::make_unique<DrawSketchHandlerCircle>(
-            ConstructionMethods::CircleEllipseConstructionMethod::ThreeRim
-        )
-    );
+    ActivateHandler(getActiveGuiDocument(), std::make_unique<DrawSketchHandlerCircle>(1));
 }
 
 bool CmdSketcherCreate3PointCircle::isActive()

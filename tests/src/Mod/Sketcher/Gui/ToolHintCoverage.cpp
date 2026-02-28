@@ -6,6 +6,7 @@
 
 #include <set>
 
+#include <Mod/Sketcher/Gui/DrawSketchHandlerCircle.h>
 #include <Mod/Sketcher/Gui/DrawSketchHandlerLine.h>
 #include <Mod/Sketcher/Gui/DrawSketchHandlerPoint.h>
 
@@ -85,5 +86,11 @@ TEST_F(ToolHintCoverageTest, PointHintsCoverSchema)  // NOLINT
 TEST_F(ToolHintCoverageTest, LineHintsCoverSchema)  // NOLINT
 {
     DrawSketchHandlerLine handler;
+    validateHintCoverage(handler);
+}
+
+TEST_F(ToolHintCoverageTest, CircleHintsCoverSchema)  // NOLINT
+{
+    DrawSketchHandlerCircle handler;
     validateHintCoverage(handler);
 }

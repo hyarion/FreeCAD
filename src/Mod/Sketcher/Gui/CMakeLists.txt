@@ -53,6 +53,7 @@ SET(SketcherGui_SRCS
     DrawSketchHandlerPolygon.h
     DrawSketchHandlerLineSet.h
     DrawSketchHandlerCircle.h
+    DrawSketchHandlerCircle.cpp
     DrawSketchHandlerEllipse.h
     DrawSketchHandlerArc.h
     DrawSketchHandlerArcOfEllipse.h

@@ -60,16 +60,9 @@ int GeometryLayerParameters::getSubLayerIndex(const int geoId, const Sketcher::G
 SbColor DrawingParameters::InformationColor(0.0f, 1.0f, 0.0f);  // #00FF00 -> (  0,255,  0)
 SbColor DrawingParameters::GridLineColor(0.7f, 0.7f, 0.7f);
 
-namespace
-{  // Anonymous namespace to avoid making those variables global
-unsigned long HColorLong = Gui::ViewParams::instance()->getAxisXColor();
-Base::Color Hcolor = Base::Color(static_cast<uint32_t>(HColorLong));
-
-unsigned long VColorLong = Gui::ViewParams::instance()->getAxisYColor();
-Base::Color Vcolor = Base::Color(static_cast<uint32_t>(VColorLong));
-}  // namespace
-SbColor DrawingParameters::CrossColorH(Hcolor.r, Hcolor.g, Hcolor.b);
-SbColor DrawingParameters::CrossColorV(Vcolor.r, Vcolor.g, Vcolor.b);
+// Default axis colors; refreshColors() overwrites these from ViewParams at runtime.
+SbColor DrawingParameters::CrossColorH(1.0f, 0.0f, 0.0f);
+SbColor DrawingParameters::CrossColorV(0.0f, 1.0f, 0.0f);
 
 // clang-format off
 SbColor DrawingParameters::InvalidSketchColor(1.0f, 0.42f, 0.0f);                           // #FF6D00 -> (255,109,  0)

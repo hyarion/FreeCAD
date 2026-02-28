@@ -190,7 +190,7 @@ private:
 
                 arcAngle = std::abs(angle1 - arcAngle) < std::abs(angle2 - arcAngle) ? angle1
                                                                                      : angle2;
-                if (abs(arcAngle) < Precision::Confusion()) {
+                if (std::abs(arcAngle) < Precision::Confusion()) {
                     valid = false;
                     break;
                 }
@@ -501,7 +501,7 @@ void DSHArcOfEllipseController::doEnforceControlParameters(Base::Vector2d& onSke
 
             if (angleParam->isSet) {
                 double angle = Base::toRadians(angleParam->getValue());
-                firstAxis = {cos(angle), sin(angle)};
+                firstAxis = {std::cos(angle), std::sin(angle)};
             }
 
             onSketchPos = handler->centerPoint + firstRadius * firstAxis;

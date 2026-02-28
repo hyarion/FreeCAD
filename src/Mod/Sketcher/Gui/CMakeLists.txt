@@ -56,6 +56,7 @@ SET(SketcherGui_SRCS
     DrawSketchHandlerCircle.cpp
     DrawSketchHandlerEllipse.h
     DrawSketchHandlerArc.h
+    DrawSketchHandlerArc.cpp
     DrawSketchHandlerArcOfEllipse.h
     DrawSketchHandlerArcOfHyperbola.h
     DrawSketchHandlerArcOfParabola.h

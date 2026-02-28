@@ -956,7 +956,8 @@ private:
 
                 double angle1 = (onSketchPos - getLastPoint()).Angle() - previousDirectionAngle;
                 double angle2 = angle1 + (angle1 < 0. ? 2 : -2) * std::numbers::pi;
-                dirChangeAngle = abs(angle1 - dirChangeAngle) < abs(angle2 - dirChangeAngle)
+                dirChangeAngle
+                    = std::abs(angle1 - dirChangeAngle) < std::abs(angle2 - dirChangeAngle)
                     ? angle1
                     : angle2;
 
@@ -1462,7 +1463,7 @@ private:
         Base::Vector2d lastButOnePoint = points[points.size() - 2];  // if geoEltIds not empty we
                                                                      // have at least 2 points
 
-        radius = min(
+        radius = std::min(
             (prevCursorPos - lastPoint).Length() * 0.3,
             (lastButOnePoint - lastPoint).Length() * 0.3
         );

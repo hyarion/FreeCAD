@@ -149,7 +149,7 @@ private:
                 endPoint = delta24.x * axis().Rotate(std::numbers::pi / 2).x
                     + delta24.y * axis().Rotate(std::numbers::pi / 2).y;
 
-                if (abs(endPoint - startPoint) < Precision::Confusion()) {
+                if (std::abs(endPoint - startPoint) < Precision::Confusion()) {
                     valid = false;
                     break;
                 }
@@ -289,7 +289,7 @@ private:
         }
 
         // starting point can be 0 but then the curve cant be displayed
-        if (state() == SelectMode::SeekThird && abs(startPoint) > Precision::Confusion()) {
+        if (state() == SelectMode::SeekThird && std::abs(startPoint) > Precision::Confusion()) {
             addArcOfParabolaToShapeGeometry(
                 toVector3d(axis()),
                 toVector3d(centerPoint),

@@ -160,7 +160,7 @@ private:
                 );
 
                 if (!minorRadiusSet) {
-                    if (abs(delta13Prime.y) < Precision::Confusion()) {
+                    if (std::abs(delta13Prime.y) < Precision::Confusion()) {
                         valid = false;
                         break;
                     }
@@ -190,7 +190,7 @@ private:
                     break;
                 }
                 endAngle = atanh((delta14Prime.y * majorRadius()) / (delta14Prime.x * minorRadius));
-                if (abs(getArcAngle()) < Precision::Confusion()) {
+                if (std::abs(getArcAngle()) < Precision::Confusion()) {
                     valid = false;
                     break;
                 }

@@ -404,12 +404,7 @@ CONSTRUCTION_UPDATE_ACTION(CmdSketcherCreate3PointArc, "Sketcher_Create3PointArc
 void CmdSketcherCreate3PointArc::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
-    ActivateHandler(
-        getActiveGuiDocument(),
-        std::make_unique<DrawSketchHandlerArc>(
-            ConstructionMethods::CircleEllipseConstructionMethod::ThreeRim
-        )
-    );
+    ActivateHandler(getActiveGuiDocument(), std::make_unique<DrawSketchHandlerArc>(1));
 }
 
 bool CmdSketcherCreate3PointArc::isActive()

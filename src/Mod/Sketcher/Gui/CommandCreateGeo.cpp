@@ -67,6 +67,7 @@
 #include "DrawSketchHandlerPoint.h"
 #include "DrawSketchHandlerPolygon.h"
 #include "DrawSketchHandlerRectangle.h"
+#include "SketcherRegularPolygonDialog.h"
 #include "DrawSketchHandlerSlot.h"
 #include "DrawSketchHandlerSplitting.h"
 #include "DrawSketchHandlerText.h"

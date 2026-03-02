@@ -52,6 +52,7 @@ SET(SketcherGui_SRCS
     DrawSketchHandlerRectangle.h
     DrawSketchHandlerRectangle.cpp
     DrawSketchHandlerPolygon.h
+    DrawSketchHandlerPolygon.cpp
     DrawSketchHandlerLineSet.h
     DrawSketchHandlerCircle.h
     DrawSketchHandlerCircle.cpp

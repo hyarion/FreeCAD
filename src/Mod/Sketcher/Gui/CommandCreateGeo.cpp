@@ -794,12 +794,7 @@ CONSTRUCTION_UPDATE_ACTION(CmdSketcherCreateRectangle, "Sketcher_CreateRectangle
 void CmdSketcherCreateRectangle::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
-    ActivateHandler(
-        getActiveGuiDocument(),
-        std::make_unique<DrawSketchHandlerRectangle>(
-            ConstructionMethods::RectangleConstructionMethod::Diagonal
-        )
-    );
+    ActivateHandler(getActiveGuiDocument(), std::make_unique<DrawSketchHandlerRectangle>(0));
 }
 
 bool CmdSketcherCreateRectangle::isActive()
@@ -830,12 +825,7 @@ CONSTRUCTION_UPDATE_ACTION(CmdSketcherCreateRectangleCenter, "Sketcher_CreateRec
 void CmdSketcherCreateRectangleCenter::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
-    ActivateHandler(
-        getActiveGuiDocument(),
-        std::make_unique<DrawSketchHandlerRectangle>(
-            ConstructionMethods::RectangleConstructionMethod::CenterAndCorner
-        )
-    );
+    ActivateHandler(getActiveGuiDocument(), std::make_unique<DrawSketchHandlerRectangle>(1));
 }
 
 bool CmdSketcherCreateRectangleCenter::isActive()
@@ -867,13 +857,7 @@ CONSTRUCTION_UPDATE_ACTION(CmdSketcherCreateOblong, "Sketcher_CreateOblong")
 void CmdSketcherCreateOblong::activated(int iMsg)
 {
     Q_UNUSED(iMsg);
-    ActivateHandler(
-        getActiveGuiDocument(),
-        std::make_unique<DrawSketchHandlerRectangle>(
-            ConstructionMethods::RectangleConstructionMethod::Diagonal,
-            true
-        )
-    );
+    ActivateHandler(getActiveGuiDocument(), std::make_unique<DrawSketchHandlerRectangle>(0, true));
 }
 
 bool CmdSketcherCreateOblong::isActive()

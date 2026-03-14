@@ -12,6 +12,7 @@
 #include <Mod/Sketcher/Gui/DrawSketchHandlerPoint.h>
 #include <Mod/Sketcher/Gui/DrawSketchHandlerPolygon.h>
 #include <Mod/Sketcher/Gui/DrawSketchHandlerRectangle.h>
+#include <Mod/Sketcher/Gui/DrawSketchHandlerSymmetry.h>
 
 #include <src/App/InitApplication.h>
 
@@ -113,5 +114,11 @@ TEST_F(ToolHintCoverageTest, PolygonHintsCoverSchema)  // NOLINT
 TEST_F(ToolHintCoverageTest, RectangleHintsCoverSchema)  // NOLINT
 {
     DrawSketchHandlerRectangle handler;
+    validateHintCoverage(handler);
+}
+
+TEST_F(ToolHintCoverageTest, SymmetryHintsCoverSchema)  // NOLINT
+{
+    DrawSketchHandlerSymmetry handler({});
     validateHintCoverage(handler);
 }

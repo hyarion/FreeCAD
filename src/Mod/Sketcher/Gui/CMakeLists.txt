@@ -81,6 +81,7 @@ SET(SketcherGui_SRCS
     DrawSketchHandlerRotate.h
     DrawSketchHandlerScale.h
     DrawSketchHandlerSymmetry.h
+    DrawSketchHandlerSymmetry.cpp
     CommandCreateGeo.cpp
     CommandConstraints.h
     CommandConstraints.cpp

@@ -87,9 +87,19 @@ struct ToolSchema
         std::vector<WidgetCombobox> widgetComboboxes;
     };
 
+    /// When the task panel widget is shown, mirroring the tools' isWidgetVisible().
+    enum class WidgetVisibility
+    {
+        Never,                 ///< the tool has no task panel controls
+        Always,                ///< shown regardless of the on-view parameter preference
+        WithOnViewParameters,  ///< shown unless on-view parameters are disabled
+    };
+
     std::string name;        // debug/translation context, e.g. "DSH_Circle"
     std::string widgetText;  // task panel title, e.g. "Rectangle Parameters" (translated via name)
+    std::string icon;        // task panel icon, e.g. "Sketcher_CreateCircle"
     std::string cursorSVG;   // e.g. "Sketcher_Pointer_Create_Circle"
+    WidgetVisibility widgetVisibility = WidgetVisibility::Never;
     bool continuousMode = true;
     bool includeConstructionMethodCombobox = false;
     std::vector<Mode> modes;

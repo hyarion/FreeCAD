@@ -34,7 +34,9 @@ enum OVP
 const ToolSchema polygonSchema {
     .name = CTX,
     .widgetText = QT_TRANSLATE_NOOP(CTX, "Polygon Parameters"),
+    .icon = "Sketcher_CreateRegularPolygon",
     .cursorSVG = "Sketcher_Pointer_Regular_Polygon",
+    .widgetVisibility = ToolSchema::WidgetVisibility::Always,
     .continuousMode = true,
     .includeConstructionMethodCombobox = false,
     .modes = {
@@ -191,11 +193,7 @@ void DrawSketchHandlerPolygon::createAutoConstraints()
 
             // add auto constraints at the center of the polygon
             if (sugConstraints[0].size() > 0) {
-                generateAutoConstraintsOnElement(
-                    sugConstraints[0],
-                    circlegeoid,
-                    Sketcher::PointPos::mid
-                );
+                generateAutoConstraintsOnElement(sugConstraints[0], circlegeoid, Sketcher::PointPos::mid);
             }
 
             // add auto constraints to the last side of the polygon

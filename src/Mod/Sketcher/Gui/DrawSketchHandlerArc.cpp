@@ -56,7 +56,9 @@ enum Mode
 const ToolSchema arcSchema {
     .name = CTX,
     .widgetText = QT_TRANSLATE_NOOP(CTX, "Arc Parameters"),
+    .icon = "Sketcher_CreateArc",
     .cursorSVG = "Sketcher_Pointer_Create_Arc",
+    .widgetVisibility = ToolSchema::WidgetVisibility::Always,
     .continuousMode = true,
     .includeConstructionMethodCombobox = true,
     .modes = {
@@ -360,8 +362,7 @@ void DrawSketchHandlerArc::createAutoConstraints()
 
                 bool startCoincident
                     = std::ranges::any_of(sugConstraints[1], isCoincidentToLineEndpoint);
-                bool endCoincident
-                    = std::ranges::any_of(sugConstraints[2], isCoincidentToLineEndpoint);
+                bool endCoincident = std::ranges::any_of(sugConstraints[2], isCoincidentToLineEndpoint);
 
                 if (startCoincident && endCoincident) {
                     // Change symmetry to PointOnObject to maintain center on line without

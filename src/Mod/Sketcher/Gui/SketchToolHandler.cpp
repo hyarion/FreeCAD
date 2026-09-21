@@ -365,20 +365,16 @@ std::unique_ptr<QWidget> SketchToolHandler::createWidget() const
 
 bool SketchToolHandler::isWidgetVisible() const
 {
-    ParameterGrp::handle hGrp = App::GetApplication().GetParameterGroupByPath(
-        "User parameter:BaseApp/Preferences/Mod/Sketcher/Tools"
-    );
-    if (hGrp->GetInt("OnViewParameterVisibility", 1) == 0) {
-        return false;
-    }
-
-    const auto& schema = getSchema();
-    if (schema.includeConstructionMethodCombobox) {
-        return true;
-    }
-    for (const auto& m : schema.modes) {
-        if (!m.widgetParams.empty() || !m.widgetCheckboxes.empty() || !m.widgetComboboxes.empty()) {
+    switch (getSchema().widgetVisibility) {
+        case ToolSchema::WidgetVisibility::Never:
+            return false;
+        case ToolSchema::WidgetVisibility::Always:
             return true;
+        case ToolSchema::WidgetVisibility::WithOnViewParameters: {
+            ParameterGrp::handle hGrp = App::GetApplication().GetParameterGroupByPath(
+                "User parameter:BaseApp/Preferences/Mod/Sketcher/Tools"
+            );
+            return hGrp->GetInt("OnViewParameterVisibility", 1) != 0;
         }
     }
     return false;
@@ -386,11 +382,8 @@ bool SketchToolHandler::isWidgetVisible() const
 
 QPixmap SketchToolHandler::getToolIcon() const
 {
-    const auto& schema = getSchema();
-    if (currentMode < 0 || currentMode >= std::ssize(schema.modes)) {
-        return QPixmap();
-    }
-    const auto& icon = schema.modes[currentMode].icon;
+    // The tool icon stays the same across construction methods; mode icons are for the combobox.
+    const auto& icon = getSchema().icon;
     if (icon.empty()) {
         return QPixmap();
     }

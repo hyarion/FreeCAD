@@ -32,7 +32,9 @@ enum Checkbox
 const ToolSchema symmetrySchema {
     .name = CTX,
     .widgetText = QT_TRANSLATE_NOOP(CTX, "Symmetry Parameters"),
+    .icon = "Sketcher_Symmetry",
     .cursorSVG = "Sketcher_Pointer_Create_Symmetry",
+    .widgetVisibility = ToolSchema::WidgetVisibility::Always,
     .continuousMode = false,
     .includeConstructionMethodCombobox = false,
     .modes = {

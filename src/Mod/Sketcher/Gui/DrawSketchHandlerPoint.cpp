@@ -24,7 +24,9 @@ enum OVP
 const ToolSchema pointSchema {
     .name = "DSH_Point",
     .widgetText = {},
+    .icon = {},
     .cursorSVG = "Sketcher_Pointer_Create_Point",
+    .widgetVisibility = ToolSchema::WidgetVisibility::Never,
     .continuousMode = true,
     .includeConstructionMethodCombobox = false,
     .modes = {{

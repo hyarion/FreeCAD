@@ -98,7 +98,9 @@ using Function = Gui::EditableDatumLabel::Function;
 const ToolSchema rectangleSchema {
     .name = CTX,
     .widgetText = QT_TRANSLATE_NOOP(CTX, "Rectangle Parameters"),
+    .icon = "Sketcher_CreateRectangle",
     .cursorSVG = {},
+    .widgetVisibility = ToolSchema::WidgetVisibility::Always,
     .continuousMode = true,
     .includeConstructionMethodCombobox = true,
     .modes = {
@@ -1133,10 +1135,7 @@ void DrawSketchHandlerRectangle::executeCommands()
         if (ShapeGeometry.empty()) {
             THROWM(
                 Base::ValueError,
-                QT_TRANSLATE_NOOP(
-                    "Notifications",
-                    "Cannot create a rectangle with zero length or width"
-                ) "\n"
+                QT_TRANSLATE_NOOP("Notifications", "Cannot create a rectangle with zero length or width") "\n"
             );
         }
 

@@ -52,7 +52,9 @@ enum Mode
 const ToolSchema circleSchema {
     .name = CTX,
     .widgetText = QT_TRANSLATE_NOOP(CTX, "Circle Parameters"),
+    .icon = "Sketcher_CreateCircle",
     .cursorSVG = "Sketcher_Pointer_Create_Circle",
+    .widgetVisibility = ToolSchema::WidgetVisibility::Always,
     .continuousMode = true,
     .includeConstructionMethodCombobox = true,
     .modes = {

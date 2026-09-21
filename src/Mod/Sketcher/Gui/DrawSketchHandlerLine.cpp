@@ -37,7 +37,9 @@ enum Mode
 const ToolSchema lineSchema {
     .name = CTX,
     .widgetText = QT_TRANSLATE_NOOP(CTX, "Line Parameters"),
+    .icon = "Sketcher_CreateLine",
     .cursorSVG = "Sketcher_Pointer_Create_Line.svg",
+    .widgetVisibility = ToolSchema::WidgetVisibility::WithOnViewParameters,
     .continuousMode = true,
     .includeConstructionMethodCombobox = true,
     .modes = {
